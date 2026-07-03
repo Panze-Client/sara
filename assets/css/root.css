@@ -1,0 +1,114 @@
+/* Google Fonts Import (body) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap');
+
+/* Heading font: TT Supermolot Neue Trl (local) */
+@font-face {
+    font-family: "TT Supermolot Neue Trl";
+    src: url("../fonts/tt-supermolot-neue-trl-regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "TT Supermolot Neue Trl";
+    src: url("../fonts/tt-supermolot-neue-trl-medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "TT Supermolot Neue Trl";
+    src: url("../fonts/tt-supermolot-neue-trl-bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "TT Supermolot Neue Trl";
+    src: url("../fonts/tt-supermolot-neue-trl-extrabold.ttf") format("truetype");
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "TT Supermolot Neue Trl";
+    src: url("../fonts/tt-supermolot-neue-trl-extrabold-italic.ttf") format("truetype");
+    font-weight: 800;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: "TT Supermolot Neue Trl";
+    src: url("../fonts/tt-supermolot-neue-trl-black.ttf") format("truetype");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    /* ===== Colors ===== */
+    --body-bg: #F9F7F4;
+    --light-color: #ffffff;
+
+    /* Text / headings */
+    --black-color: #16100E;
+    --dark-color: #6B6355;
+
+    --border-color: #E4E1DF;
+
+    /* Brand — gold / amber */
+    --primary-color: #F9B12B;
+    --gold-light: #F7C14B;
+    --gold-dark: #E0820A;
+
+    /* Gold button gradient (top -> bottom) */
+    --grad-gold-top: #F9B12B;
+    --grad-gold-bottom: #EE9D07;
+    --gradient-gold: linear-gradient(180deg, var(--grad-gold-top) 0%, var(--grad-gold-bottom) 100%);
+
+    /* Feedback */
+    --danger-color: #E5372B;
+
+    /* Typography */
+    --font-family-base: 'Inter', sans-serif, Arial, sans-serif;
+    --font-family-display: 'TT Supermolot Neue Trl', 'Inter', sans-serif;
+    --font-size-base: 16px;
+    --line-height-base: 1.5;
+    --fw-light: 300;
+    --fw-normal: 400;
+    --fw-medium: 500;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 12px;
+    --spacing-lg: 16px;
+    --spacing-xl: 24px;
+    --spacing-xxl: 32px;
+
+    /* Border Radius */
+    --round-xs: 4px;
+    --round-sm: 8px;
+    --round-md: 12px;
+    --round-lg: 16px;
+    --round-xl: 24px;
+    --round-xxl: 32px;
+    --round-pill: 999px;
+
+    /* Z-Index */
+    --z-index-dropdown: 1000;
+    --z-index-sticky: 1020;
+    --z-index-fixed: 1030;
+    --z-index-modal: 1040;
+    --z-index-tooltip: 1050;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease-in-out;
+    --transition-normal: 0.3s ease-in-out;
+    --transition-slow: 0.5s ease-in-out;
+
+    --navbar-height: 96px;
+    --section-padding: 120px;
+}

@@ -1,0 +1,270 @@
+/* ============================================================
+   Responsive rules — Bootstrap grid handles column stacking;
+   these cover the custom (non-grid) components.
+   Breakpoints follow Bootstrap: xl 1200 · lg 992 · md 768 · sm 576
+   ============================================================ */
+
+/* ---- Desktop (xl+): keep the horizontal menu, hide toggle ---- */
+@media only screen and (min-width: 1200px) {
+    .nav__menu {
+        display: block !important;
+    }
+    .toggle__button {
+        display: none;
+    }
+}
+
+/* ---- Below xl: collapse the menu under the hamburger ---- */
+@media only screen and (max-width: 1199.98px) {
+    /* The container goes full-width here; cap the footer row's large
+       gutter so its negative margins don't overflow the viewport. */
+    .footer__section .row {
+        --bs-gutter-x: 1.5rem;
+    }
+
+    .navbar__area .navbar__inner {
+        min-height: var(--navbar-height);
+    }
+
+    /* Off-canvas left sidebar */
+    .navbar__area .nav__menu {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(300px, 82vw);
+        height: 100dvh;
+        margin: 0;
+        padding: 72px 24px 32px;
+        text-align: left;
+        background-color: var(--light-color);
+        box-shadow: 0 0 40px rgba(27, 19, 10, 0.2);
+        transform: translateX(-100%);
+        transition: transform 0.35s ease;
+        overflow-y: auto;
+        z-index: var(--z-index-modal);
+    }
+
+    .navbar__area.menu-open .nav__menu {
+        transform: translateX(0);
+    }
+
+    /* Dark backdrop behind the sidebar */
+    .nav__backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(27, 19, 10, 0.45);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.35s ease;
+        z-index: calc(var(--z-index-modal) - 1);
+    }
+
+    .navbar__area.menu-open .nav__backdrop {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Close (X) button inside the sidebar */
+    .nav__close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 36px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        color: var(--black-color);
+    }
+
+    .navbar__area .nav__menu .nav__list {
+        flex-direction: column;
+        gap: 0;
+        align-items: stretch;
+    }
+
+    .navbar__area .nav__menu .nav__list li {
+        width: 100%;
+        justify-content: flex-start;
+        padding: var(--spacing-sm) 0;
+    }
+
+    .navbar__area .nav__menu .nav__list li li {
+        padding: 0px;
+    }
+
+    /* Dropdown item: label left, arrow toggle pushed to the right */
+    .navbar__area .nav__list li.has-dropdown {
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .navbar__area .nav__list li.has-dropdown > a {
+        flex: 1;
+    }
+
+    .navbar__area .submenu__toggle {
+        margin-left: auto;
+        padding: 6px 4px;
+    }
+
+    /* Sub-menu: nested accordion, collapsed until the arrow is tapped */
+    .navbar__area .sub__menu {
+        flex-basis: 100%;
+        position: static;
+        transform: none;
+        min-width: auto;
+        margin: var(--spacing-xs) 0 0;
+        padding: 0 0 0 var(--spacing-md);
+        background: none;
+        box-shadow: none;
+        display: none;
+    }
+
+    .navbar__area .nav__list li.has-dropdown.open .sub__menu {
+        display: block;
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .navbar__area .sub__menu li a {
+        padding: 6px 0;
+        font-size: 14px;
+        text-align: left;
+        color: var(--dark-color);
+    }
+
+    .navbar__area .sub__menu::before {
+        display: none;
+    }
+
+    /* Hero: drop the floating art, center the copy */
+    .header__section {
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), 50% 100%, 0 calc(100% - 40px));
+    }
+
+    .header__section .header__divider {
+        height: 40px;
+    }
+
+    .header__section .header__inner {
+        min-height: auto;
+    }
+
+
+    .header__section .header__phone {
+        left: 0px;
+        bottom: -50px;
+    }
+
+    .header__section .header__note {
+        right: -10px;
+        bottom: -10px;
+    }
+}
+
+/* ---- Tablet (lg and below) ---- */
+@media only screen and (max-width: 991.98px) {
+    /* smaller section padding on tablet/mobile — cascades to all .sc__padding* */
+    :root {
+        --section-padding: 56px;
+    }
+
+    .sc__head {
+        margin-bottom: 32px;
+    }
+
+    .header__title {
+        font-size: clamp(30px, 7vw, 46px);
+    }
+}
+
+/* ---- Mobile (sm and below) ---- */
+@media only screen and (max-width: 575.98px) {
+    :root {
+        --navbar-height: 72px;
+    }
+
+    .nav__logo .logo__img {
+        height: 34px;
+    }
+
+    /* Smaller buttons across the board on phones */
+    .btn {
+        height: 42px;
+        padding: 0 20px;
+        font-size: 13px;
+    }
+
+    .btn--sm {
+        height: 32px;
+        padding: 0 16px;
+        font-size: 12px;
+    }
+
+    .btn--lg {
+        height: 40px;
+        padding: 0 24px;
+        font-size: 14px;
+    }
+
+    .btn__icon {
+        height: 18px;
+    }
+
+    .header__section .header__content {
+        padding-bottom: 120px;
+        padding-top: 120px;
+    }
+
+    .header__title {
+        font-size: clamp(26px, 8.5vw, 40px);
+    }
+
+    .sc__badge {
+        font-size: 13px;
+    }
+
+    /* Game card foot: keep time + button side by side but comfy */
+    .game__card .game__time {
+        font-size: 12px;
+    }
+
+    /* Footer: stack + center */
+    .footer__section .footer__copyright {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer__section .footer__certs {
+        gap: var(--spacing-lg);
+    }
+
+    .footer__section .footer__link,
+    .footer__section .footer__text {
+        font-size: 16px;
+    }
+
+    /* Chart page: tighten the weekly grid + hero on phones */
+    .header__section.is-page .header__content {
+        padding-top: calc(var(--navbar-height) + 36px);
+        padding-bottom: 50px;
+    }
+
+    .chart__table th,
+    .chart__table td {
+        padding: 10px 4px;
+        font-size: 13px;
+    }
+
+    /* About page: stack the two info boxes */
+    .info__grid {
+        grid-template-columns: 1fr;
+    }
+}
