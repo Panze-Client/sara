@@ -28,5 +28,24 @@
         $(window).on('scroll', onScroll);
         onScroll();
 
+        // Scroll reveal — fade + rise as elements enter the viewport (once each)
+        var revealEls = document.querySelectorAll(
+            '.sc__head, .rate__card, .game__card, .result__card, .chart__wrap, ' +
+            '.about__banner, .info__box, .notice__bar, ' +
+            '.content > h2, .content > h3, .content > h5, .content > p, .content > ol, .content > ul'
+        );
+        if (revealEls.length && 'IntersectionObserver' in window) {
+            revealEls.forEach(function (el) { el.classList.add('reveal'); });
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+            revealEls.forEach(function (el) { io.observe(el); });
+        }
+
     });
 })(jQuery);
