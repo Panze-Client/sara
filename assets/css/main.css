@@ -392,6 +392,9 @@ nav.nav__menu .nav__list li:hover > a:not(.active) {
 .header__section .header__actions {
     display: flex;
     justify-content: center;
+    /* Padding keeps the button's blurred glow inside this box so the
+       page-load fade-up (transform layer) doesn't clip it on iOS Safari. */
+    padding: 0px 24px 28px;
 }
 
 /* Decorative floating art */
